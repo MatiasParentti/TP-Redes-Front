@@ -1,0 +1,408 @@
+.app {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 20px;
+  max-width: 800px;
+}
+
+.login-form {
+  margin-bottom: 20px;
+}
+
+.login-field {
+  margin: 10px 0;
+}
+
+.login-field label {
+  display: inline-block;
+  width: 100px;
+}
+
+.login-field input {
+  padding: 8px;
+  width: 200px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+button {
+  padding: 8px 16px;
+  margin: 5px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background: #007bff;
+  color: white;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.status {
+  margin-left: 15px;
+  font-size: 0.9em;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.status.connected {
+  color: green;
+  background: #e8f5e8;
+}
+
+.status.disconnected {
+  color: red;
+  background: #ffe8e8;
+}
+
+.chat-container {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.messages {
+  height: 400px;
+  overflow-y: auto;
+  padding: 10px;
+  background: #f9f9f9;
+}
+
+.message {
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+  word-wrap: break-word;
+}
+
+.controls {
+  display: flex;
+  padding: 10px;
+  background: white;
+  border-top: 1px solid #ddd;
+}
+
+.controls input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+
+.help-btn {
+  background: #28a745;
+}
+
+.help-btn:hover {
+  background: #218838;
+}
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: #007bff;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #666;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+}
+
+.close-btn:hover {
+  background: none;
+  color: #333;
+}
+
+.commands-list {
+  text-align: left;
+}
+
+.command-item {
+  margin: 10px 0;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.command-item strong {
+  color: #007bff;
+}
+
+.test-users {
+  margin-top: 15px;
+  padding: 10px;
+  background: #e7f3ff;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.close-modal-btn {
+  margin-top: 15px;
+  width: 100%;
+}
+
+/* Scrollbar styling */
+.messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.messages::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.messages::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.messages::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Estilos existentes... */
+.app {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 20px;
+  max-width: 1000px;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.room-badge {
+  background: #007bff;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.control-buttons button {
+  flex: 1;
+  min-width: 120px;
+  padding: 8px 12px;
+  font-size: 0.9em;
+}
+
+.btn-users { background: #17a2b8; }
+.btn-rooms { background: #28a745; }
+.btn-help { background: #6c757d; }
+.btn-nick { background: #ffc107; color: #000; }
+.btn-leave { background: #fd7e14; }
+.btn-quit { background: #dc3545; }
+
+/* Modal mejorado */
+.modal-content.large {
+  max-width: 600px;
+  max-height: 80vh;
+}
+
+.modal-body {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.users-grid, .rooms-grid {
+  display: grid;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.user-item, .room-item {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.user-item:hover, .room-item:hover {
+  background: #f8f9fa;
+}
+
+.user-item.selected {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.room-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: default;
+}
+
+.room-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.room-users {
+  font-size: 0.8em;
+  color: #666;
+}
+
+.private-message-section,
+.create-room-section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.message-input, .room-input {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.message-input input, .room-input input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.primary {
+  background: #007bff;
+}
+
+.test-users-info {
+  margin-top: 15px;
+  padding: 10px;
+  background: #e7f3ff;
+  border-radius: 4px;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.btn-clear { 
+  background: #6f42c1; 
+}
+
+.current-user-info {
+  background: #e7f3ff;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  text-align: center;
+  border-left: 4px solid #007bff;
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-refresh {
+  background: #17a2b8;
+  padding: 6px 12px;
+  font-size: 0.9em;
+}
+
+.btn-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.rooms-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.last-updated {
+  font-size: 0.8em;
+  color: #6c757d;
+}
+
+.no-rooms {
+  text-align: center;
+  padding: 30px;
+  color: #6c757d;
+}
+
+.subtext {
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .control-buttons button {
+    min-width: 100px;
+    font-size: 0.8em;
+  }
+  
+  .modal-content.large {
+    margin: 20px;
+    width: calc(100% - 40px);
+  }
+}
