@@ -1,13 +1,10 @@
-// src/hooks/useWebSocket/wsCommands.js
-
 export const createCommandHandlers = ({
   ws,
   log,
   currentRoom,
   currentUser,
-  clearMessages
+  clearMessages,
 }) => {
-
   const sendRaw = (obj) => {
     if (!ws.current || ws.current.readyState !== WebSocket.OPEN) {
       log("[Error] No hay conexión disponible");
@@ -17,9 +14,7 @@ export const createCommandHandlers = ({
     return true;
   };
 
-  /**
-   * Enviar comando /msg usuario texto
-   */
+  //mensaje privado
   const sendPrivateMessage = (command) => {
     const parts = command.split(" ");
     if (parts.length < 3) {
@@ -35,18 +30,14 @@ export const createCommandHandlers = ({
     return true;
   };
 
-  /**
-   * Enviar comando general
-   */
+  //comando general
   const sendCommand = (command) => {
     if (command.startsWith("/msg ")) return sendPrivateMessage(command);
 
     return sendRaw({ type: "command", command });
   };
 
-  /**
-   * Enviar mensaje normal
-   */
+  //mensaje normal
   const sendMessage = (text) => {
     if (text.startsWith("/")) return sendCommand(text);
 

@@ -1,18 +1,16 @@
 import React, { useState } from "react";
 import LoginForm from "./components/LoginForm";
 import ChatInterface from "./components/ChatInterface";
-
-// Hook WebSocket
 import { useWebSocket } from "./hooks/useWebSocket/useWebSocket";
 
 function App() {
-  // Persistencia de token y usuario
+ 
   const [token, setToken] = useState(localStorage.getItem("chatToken") || null);
   const [myUser, setMyUser] = useState(
     localStorage.getItem("chatUser") || null
   );
 
-  // Datos provenientes del WebSocket
+  
   const {
     messages,
     isConnected,
@@ -47,28 +45,32 @@ function App() {
   };
 
   return (
-    <div className="container py-4">
-      <h2 className="text-center mb-4">Chat WebSocket (React)</h2>
+    <div className="container py-5">
+      <div className="row justify-content-center">
+        <div className="col-lg-8">
+          <h2 className="text-center mb-4">Chat</h2>
 
-      {!token ? (
-        <LoginForm onLogin={handleLogin} />
-      ) : (
-        <ChatInterface
-          myUser={currentUser}
-          currentRoom={currentRoom}
-          messages={messages}
-          isConnected={isConnected}
-          status={status}
-          users={users}
-          rooms={rooms}
-          onSendMessage={sendMessage}
-          onSendCommand={sendCommand}
-          onLogout={handleLogout}
-          onClearMessages={clearMessages}
-          refreshRooms={refreshRooms}
-          log={log}
-        />
-      )}
+          {!token ? (
+            <LoginForm onLogin={handleLogin} />
+          ) : (
+            <ChatInterface
+              myUser={currentUser}
+              currentRoom={currentRoom}
+              messages={messages}
+              isConnected={isConnected}
+              status={status}
+              users={users}
+              rooms={rooms}
+              onSendMessage={sendMessage}
+              onSendCommand={sendCommand}
+              onLogout={handleLogout}
+              onClearMessages={clearMessages}
+              refreshRooms={refreshRooms}
+              log={log}
+            />
+          )}
+        </div>
+      </div>
     </div>
   );
 }

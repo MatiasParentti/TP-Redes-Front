@@ -1,5 +1,3 @@
-// src/hooks/useWebSocket/wsMessageHandlers.js
-
 export const createMessageHandlers = ({
   log,
   setUsers,
@@ -11,9 +9,7 @@ export const createMessageHandlers = ({
   currentUser
 }) => {
 
-  /**
-   * Procesa mensajes del tipo "system"
-   */
+  //mensajes de tipo Sistema
   const handleSystemMessage = (msg) => {
     log(`[Sistema] ${msg.body}`);
 
@@ -94,30 +90,22 @@ export const createMessageHandlers = ({
     }
   };
 
-  /**
-   * Procesa mensajes de sala
-   */
+ //mensajes de sala
   const handleRoomMessage = (msg) => {
     log(`[${msg.from}@${msg.room}]: ${msg.body}`);
   };
 
-  /**
-   * Procesa mensajes privados
-   */
+  //mensajes privados
   const handlePrivateMessage = (msg) => {
     log(`[Privado de ${msg.from}]: ${msg.body}`);
   };
 
-  /**
-   * Procesa mensajes de error
-   */
+ //mensajes de error
   const handleErrorMessage = (msg) => {
     log(`[Error] ${msg.body}`);
   };
 
-  /**
-   * Router principal según tipo
-   */
+  //rutear segun tipo
   const handleIncomingMessage = (msg) => {
     switch (msg.type) {
       case "system":

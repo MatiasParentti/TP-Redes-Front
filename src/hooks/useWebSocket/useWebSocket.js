@@ -1,5 +1,3 @@
-// src/hooks/useWebSocket/useWebSocket.js
-
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createWebSocketConnection } from "./wsConnection";
 import { createMessageHandlers } from "./wsMessageHandlers";
@@ -19,7 +17,7 @@ export const useWebSocket = (token, myUser) => {
   const isManualDisconnect = useRef(false);
   const messageIdCounter = useRef(0);
 
-  /** Agregar mensaje al historial */
+  //mensaje historial
   const log = useCallback((text) => {
     const newMsg = {
       id: messageIdCounter.current++,
@@ -31,18 +29,16 @@ export const useWebSocket = (token, myUser) => {
 
   const clearMessages = useCallback(() => setMessages([]), []);
 
-  /** Solicitar actualización de salas */
+  //refrescar sala
   const refreshRooms = useCallback(() => {
     if (ws.current?.readyState === WebSocket.OPEN) {
-      ws.current.send(
-        JSON.stringify({ type: "command", command: "/salas" })
-      );
+      ws.current.send(JSON.stringify({ type: "command", command: "/salas" }));
       return true;
     }
     return false;
   }, []);
 
-  /** Reconexión automática */
+  //reconexion automatica
   const scheduleReconnect = useCallback(() => {
     if (reconnectTimeout.current || isManualDisconnect.current) return;
 
@@ -56,7 +52,7 @@ export const useWebSocket = (token, myUser) => {
     }, 3000);
   }, [log]);
 
-  /** Crear manejadores de mensajes */
+  //manejador de mensajes
   const handleIncomingMessage = createMessageHandlers({
     log,
     setUsers,
@@ -65,19 +61,19 @@ export const useWebSocket = (token, myUser) => {
     setCurrentUser,
     setStatus,
     refreshRooms,
-    currentUser
+    currentUser,
   });
 
-  /** Crear lógica de comandos */
+  //logica de comandos
   const { sendCommand, sendMessage } = createCommandHandlers({
     ws,
     log,
     currentRoom,
     currentUser,
-    clearMessages
+    clearMessages,
   });
 
-  /** Crear función de conexión */
+  //funcion de conexion
   const connectWS = useCallback(
     createWebSocketConnection({
       ws,
@@ -89,17 +85,17 @@ export const useWebSocket = (token, myUser) => {
       scheduleReconnect,
       handleIncomingMessage,
       isManualDisconnect,
-      reconnectTimeout
+      reconnectTimeout,
     }),
     [token]
   );
 
-  /** Sincronizar usuario */
+  //sincronizar usuario
   useEffect(() => {
     if (myUser) setCurrentUser(myUser);
   }, [myUser]);
 
-  /** Conectar WebSocket */
+  //conectar webSocket
   useEffect(() => {
     if (token && myUser) connectWS();
 
@@ -124,6 +120,6 @@ export const useWebSocket = (token, myUser) => {
     sendCommand,
     sendMessage,
     clearMessages,
-    refreshRooms
+    refreshRooms,
   };
 };

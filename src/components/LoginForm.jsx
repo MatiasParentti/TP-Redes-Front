@@ -5,7 +5,6 @@ const LoginForm = ({ onLogin }) => {
   const [loginPassword, setLoginPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  // --- Enviar formulario de login ---
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -42,12 +41,12 @@ const LoginForm = ({ onLogin }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="login-form">
-      {/* Usuario */}
-      <div className="login-field">
-        <label>Usuario:</label>
+    <form onSubmit={handleSubmit} className="card p-4 shadow-sm mb-4">
+      <div className="mb-3">
+        <label className="form-label">Usuario:</label>
         <input
           type="text"
+          className="form-control"
           value={loginUser}
           onChange={(e) => setLoginUser(e.target.value)}
           placeholder="ej: admin"
@@ -55,11 +54,11 @@ const LoginForm = ({ onLogin }) => {
         />
       </div>
 
-      {/* Contraseña */}
-      <div className="login-field">
-        <label>Contraseña:</label>
+      <div className="mb-3">
+        <label className="form-label">Contraseña:</label>
         <input
           type="password"
+          className="form-control"
           value={loginPassword}
           onChange={(e) => setLoginPassword(e.target.value)}
           placeholder="ej: admin123"
@@ -67,13 +66,15 @@ const LoginForm = ({ onLogin }) => {
         />
       </div>
 
-      {/* Login button */}
-      <button type="submit" disabled={isLoading}>
+      <button
+        type="submit"
+        className="btn btn-primary w-100 mb-3"
+        disabled={isLoading}
+      >
         {isLoading ? "Conectando..." : "Iniciar sesión"}
       </button>
 
-      {/* Usuarios demo */}
-      <div className="test-users-info">
+      <div className="alert alert-secondary small">
         <strong>Usuarios de prueba:</strong>
         <br />
         admin / admin123 • usuario1 / pass123 • test / test

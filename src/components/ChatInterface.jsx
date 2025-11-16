@@ -5,13 +5,6 @@ import UsersModal from "./UsersModal";
 import RoomsModal from "./RoomsModal";
 import HelpModal from "./HelpModal";
 
-/**
- * ChatInterface
- * UI principal del chat:
- * - Muestra mensajes
- * - Controles inferiores
- * - Modales (usuarios, salas, ayuda, nick)
- */
 const ChatInterface = ({
   myUser,
   currentRoom,
@@ -26,16 +19,11 @@ const ChatInterface = ({
   onClearMessages,
   refreshRooms,
 }) => {
-  // Estado de modales
   const [showUsers, setShowUsers] = useState(false);
   const [showRooms, setShowRooms] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const [showNickModal, setShowNickModal] = useState(false);
-
-  // Cambio de nick
   const [newNick, setNewNick] = useState("");
-
-  /** --- Handlers de UI --- */
 
   const handleShowUsers = () => {
     setShowUsers(true);
@@ -65,20 +53,24 @@ const ChatInterface = ({
 
   return (
     <>
-      {/* --- Encabezado: usuario + estado conexión --- */}
-      <div className="chat-header">
-        <div className="user-info">
+      <div className="d-flex justify-content-between align-items-center mb-3 p-3 bg-light border rounded">
+        <div>
           <strong>{myUser}</strong>
-          {currentRoom && <span className="room-badge">@{currentRoom}</span>}
+          {currentRoom && (
+            <span className="badge bg-secondary ms-2">@{currentRoom}</span>
+          )}
         </div>
 
-        <div className={`status ${isConnected ? "connected" : "disconnected"}`}>
+        <div
+          className={`badge ${
+            isConnected ? "bg-success" : "bg-danger"
+          } text-uppercase`}
+        >
           {status}
         </div>
       </div>
 
-      {/* --- Cuerpo del chat --- */}
-      <div className="chat-container">
+      <div className="mb-4">
         <MessagesList messages={messages} />
 
         <ChatControls
@@ -93,8 +85,6 @@ const ChatInterface = ({
           onClearMessages={onClearMessages}
         />
       </div>
-
-      {/* --- MODALES --- */}
 
       {showUsers && (
         <UsersModal
@@ -126,36 +116,56 @@ const ChatInterface = ({
 
       {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
 
-      {/* --- Cambio de Nick --- */}
       {showNickModal && (
-        <div className="modal-overlay" onClick={() => setShowNickModal(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h3>Cambiar Apodo</h3>
-              <button
-                className="close-btn"
-                onClick={() => setShowNickModal(false)}
-              >
-                ×
-              </button>
-            </div>
+        <div
+          className="modal fade show d-block"
+          tabIndex="-1"
+          role="dialog"
+          onClick={() => setShowNickModal(false)}
+        >
+          <div
+            className="modal-dialog"
+            role="document"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal-content">
+              <div className="modal-header">
+                <h5 className="modal-title">Cambiar Apodo</h5>
+                <button
+                  type="button"
+                  className="btn-close"
+                  onClick={() => setShowNickModal(false)}
+                ></button>
+              </div>
 
-            <div className="modal-body">
-              <input
-                type="text"
-                value={newNick}
-                onChange={(e) => setNewNick(e.target.value)}
-                placeholder="Nuevo apodo"
-                onKeyPress={(e) => e.key === "Enter" && handleChangeNick()}
-                autoFocus
-              />
-            </div>
+              <div className="modal-body">
+                <input
+                  type="text"
+                  className="form-control"
+                  value={newNick}
+                  onChange={(e) => setNewNick(e.target.value)}
+                  placeholder="Nuevo apodo"
+                  onKeyPress={(e) => e.key === "Enter" && handleChangeNick()}
+                  autoFocus
+                />
+              </div>
 
-            <div className="modal-footer">
-              <button onClick={() => setShowNickModal(false)}>Cancelar</button>
-              <button className="primary" onClick={handleChangeNick}>
-                Cambiar
-              </button>
+              <div className="modal-footer">
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => setShowNickModal(false)}
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={handleChangeNick}
+                >
+                  Cambiar
+                </button>
+              </div>
             </div>
           </div>
         </div>

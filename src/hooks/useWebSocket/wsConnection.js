@@ -1,5 +1,3 @@
-// src/hooks/useWebSocket/wsConnection.js
-
 export const createWebSocketConnection = ({
   ws,
   token,
@@ -10,7 +8,6 @@ export const createWebSocketConnection = ({
   scheduleReconnect,
   handleIncomingMessage,
   isManualDisconnect,
-  reconnectTimeout
 }) => {
   const connect = (url = "ws://localhost:4000") => {
     try {

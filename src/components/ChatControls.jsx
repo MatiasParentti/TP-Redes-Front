@@ -27,7 +27,6 @@ const ChatControls = ({
 
   return (
     <div className="p-3 border rounded bg-light">
-      {/* Input + enviar */}
       <div className="input-group mb-3">
         <input
           type="text"
@@ -42,36 +41,35 @@ const ChatControls = ({
         </button>
       </div>
 
-      {/* Botones */}
       <div className="d-flex flex-wrap gap-2">
         <button className="btn btn-outline-secondary" onClick={onShowUsers}>
-          👥 Usuarios
+          Usuarios
         </button>
 
         <button className="btn btn-outline-secondary" onClick={onShowRooms}>
-          🏠 Salas
+          Salas
         </button>
 
         <button className="btn btn-outline-info" onClick={onShowHelp}>
-          ❓ Ayuda
+          Ayuda
         </button>
 
         <button className="btn btn-outline-warning" onClick={onChangeNick}>
-          ✏️ Apodo
+          Apodo
         </button>
 
         <button className="btn btn-outline-dark" onClick={onClearMessages}>
-          🧹 Limpiar
+          Limpiar
         </button>
 
         {currentRoom && (
           <button className="btn btn-outline-danger" onClick={onLeaveRoom}>
-            🚪 Salir Sala
+            Salir Sala
           </button>
         )}
 
         <button className="btn btn-danger" onClick={onQuit}>
-          ⏹️ Salir
+          Salir
         </button>
       </div>
     </div>

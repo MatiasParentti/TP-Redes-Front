@@ -25,26 +25,19 @@ const RoomsModal = ({
   };
 
   return (
-    <div className="modal fade show d-block" tabIndex="-1">
-      <div className="modal-dialog modal-lg">
+    <div className="modal fade show d-block" tabIndex="-1" role="dialog" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>
+      <div className="modal-dialog modal-lg" role="document">
         <div className="modal-content">
 
           <div className="modal-header">
             <h5 className="modal-title">Salas de Chat</h5>
-            <button
-              className="btn btn-outline-secondary btn-sm me-2"
-              onClick={handleRefresh}
-            >
-              {isRefreshing ? "🔄 Actualizando..." : "🔄 Actualizar"}
-            </button>
-            <button className="btn-close" onClick={onClose}></button>
+          
           </div>
 
           <div className="modal-body">
-
             <h6>Salas activas ({safeRooms.length})</h6>
 
-            {/* Lista de salas */}
+    
             <div className="list-group mb-3">
               {safeRooms.length > 0 ? (
                 safeRooms.map((room) => (
@@ -72,7 +65,7 @@ const RoomsModal = ({
               )}
             </div>
 
-            {/* Crear nueva sala */}
+          
             <h6>Crear nueva sala</h6>
 
             <div className="input-group">

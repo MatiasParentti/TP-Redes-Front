@@ -1,5 +1,4 @@
 import React from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
 
 const HelpModal = ({ onClose }) => {
   return (
@@ -13,7 +12,6 @@ const HelpModal = ({ onClose }) => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="modal-content">
-          {/* HEADER */}
           <div className="modal-header">
             <h5 className="modal-title">Comandos disponibles</h5>
             <button
@@ -23,9 +21,7 @@ const HelpModal = ({ onClose }) => {
             ></button>
           </div>
 
-          {/* BODY */}
           <div className="modal-body">
-            {/* Lista de comandos */}
             <div className="list-group mb-3">
               <div className="list-group-item">
                 <strong>/nick &lt;nombre&gt;</strong> → Cambiar tu apodo
@@ -36,7 +32,7 @@ const HelpModal = ({ onClose }) => {
               <div className="list-group-item">
                 <strong>/salas</strong> → Ver salas disponibles
               </div>
-              <div classname="list-group-item">
+              <div className="list-group-item">
                 <strong>/leave</strong> → Salir de la sala actual
               </div>
               <div className="list-group-item">
@@ -50,17 +46,8 @@ const HelpModal = ({ onClose }) => {
                 <strong>/quit</strong> → Salir del chat
               </div>
             </div>
-
-            {/* Usuarios de prueba */}
-            <div className="alert alert-secondary">
-              <strong>Usuarios de prueba:</strong>
-              <br /> admin / admin123
-              <br /> usuario1 / pass123
-              <br /> test / test
-            </div>
           </div>
 
-          {/* FOOTER */}
           <div className="modal-footer">
             <button className="btn btn-primary" onClick={onClose}>
               Cerrar
