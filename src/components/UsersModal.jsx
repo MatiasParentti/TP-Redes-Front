@@ -1,84 +1,89 @@
-import React, { useState } from 'react'
+import React, { useState } from "react";
 
 const UsersModal = ({ users, myUser, onClose, onSendPrivateMessage }) => {
-  const [selectedUser, setSelectedUser] = useState('')
-  const [privateMessage, setPrivateMessage] = useState('')
+  const [selectedUser, setSelectedUser] = useState("");
+  const [privateMessage, setPrivateMessage] = useState("");
+
+  const otherUsers = users.filter(
+    (u) =>
+      u !== myUser && u.trim() !== "" && !u.toLowerCase().includes("usuarios:")
+  );
 
   const handleSendPrivate = () => {
-    if (selectedUser && 
-        privateMessage.trim() && 
-        selectedUser !== myUser &&
-        !selectedUser.includes('Usuarios:') &&
-        !selectedUser.includes('usuarios:')) {
-      onSendPrivateMessage(selectedUser, privateMessage.trim())
-      setPrivateMessage('')
-      setSelectedUser('')
-    }
-  }
+    if (!selectedUser || !privateMessage.trim()) return;
 
-  // Filtrar usuarios excluyendo al usuario actual y objetos inválidos
-  const otherUsers = users.filter(user => 
-    user !== myUser && 
-    !user.includes('Usuarios:') && 
-    !user.includes('usuarios:') &&
-    user.trim() !== ''
-  )
+    onSendPrivateMessage(selectedUser, privateMessage.trim());
+    setPrivateMessage("");
+  };
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content large" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
-          <h3>Usuarios Conectados</h3>
-          <button className="close-btn" onClick={onClose}>×</button>
-        </div>
-        
-        <div className="modal-body">
-          <div className="current-user-info">
-            <strong>Tú: {myUser}</strong>
+    <div className="modal fade show d-block" tabIndex="-1">
+      <div className="modal-dialog modal-lg">
+        <div className="modal-content">
+
+          <div className="modal-header">
+            <h5 className="modal-title">Usuarios Conectados</h5>
+            <button className="btn-close" onClick={onClose}></button>
           </div>
 
-          <div className="users-list">
-            <h4>Otros usuarios ({otherUsers.length})</h4>
+          <div className="modal-body">
+
+            <p className="mb-2">
+              <strong>Tú:</strong> {myUser}
+            </p>
+
+            <h6>Otros usuarios ({otherUsers.length})</h6>
+
+            {/* Lista */}
             {otherUsers.length > 0 ? (
-              <div className="users-grid">
-                {otherUsers.map((user, index) => (
-                  <div 
-                    key={index}
-                    className={`user-item ${selectedUser === user ? 'selected' : ''}`}
+              <div className="list-group mb-3">
+                {otherUsers.map((user) => (
+                  <button
+                    key={user}
+                    className={`list-group-item list-group-item-action ${
+                      selectedUser === user ? "active" : ""
+                    }`}
                     onClick={() => setSelectedUser(user)}
                   >
                     👤 {user}
-                  </div>
+                  </button>
                 ))}
               </div>
             ) : (
-              <p>No hay otros usuarios conectados</p>
+              <p className="text-muted">No hay otros usuarios conectados.</p>
+            )}
+
+            {/* Input mensaje */}
+            {selectedUser && (
+              <>
+                <h6>Mensaje privado a {selectedUser}</h6>
+
+                <div className="input-group mt-2">
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={privateMessage}
+                    onChange={(e) => setPrivateMessage(e.target.value)}
+                    placeholder="Escribe el mensaje..."
+                  />
+                  <button className="btn btn-primary" onClick={handleSendPrivate}>
+                    Enviar
+                  </button>
+                </div>
+              </>
             )}
           </div>
 
-          {selectedUser && selectedUser !== myUser && (
-            <div className="private-message-section">
-              <h4>Mensaje privado a: {selectedUser}</h4>
-              <div className="message-input">
-                <input
-                  type="text"
-                  value={privateMessage}
-                  onChange={(e) => setPrivateMessage(e.target.value)}
-                  placeholder="Escribe tu mensaje privado..."
-                  onKeyPress={(e) => e.key === 'Enter' && handleSendPrivate()}
-                />
-                <button onClick={handleSendPrivate}>Enviar</button>
-              </div>
-            </div>
-          )}
-        </div>
-        
-        <div className="modal-footer">
-          <button onClick={onClose}>Cerrar</button>
+          <div className="modal-footer">
+            <button className="btn btn-secondary" onClick={onClose}>
+              Cerrar
+            </button>
+          </div>
+
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default UsersModal
+export default UsersModal;

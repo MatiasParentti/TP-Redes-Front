@@ -1,13 +1,18 @@
-import React, { useState } from 'react'
-import './App.css'
-import LoginForm from './components/LoginForm'
-import ChatInterface from './components/ChatInterface'
-import { useWebSocket } from './hooks/useWebSocket'
+import React, { useState } from "react";
+import LoginForm from "./components/LoginForm";
+import ChatInterface from "./components/ChatInterface";
+
+// Hook WebSocket
+import { useWebSocket } from "./hooks/useWebSocket/useWebSocket";
 
 function App() {
-  const [token, setToken] = useState(localStorage.getItem('chatToken') || null)
-  const [myUser, setMyUser] = useState(localStorage.getItem('chatUser') || null)
-  
+  // Persistencia de token y usuario
+  const [token, setToken] = useState(localStorage.getItem("chatToken") || null);
+  const [myUser, setMyUser] = useState(
+    localStorage.getItem("chatUser") || null
+  );
+
+  // Datos provenientes del WebSocket
   const {
     messages,
     isConnected,
@@ -17,29 +22,33 @@ function App() {
     currentUser,
     currentRoom,
     log,
-    refreshRooms, // ← CORREGIDO: quitamos el ={refreshRooms}
+    refreshRooms,
     sendCommand,
     sendMessage,
-    clearMessages
-  } = useWebSocket(token, myUser)
+    clearMessages,
+  } = useWebSocket(token, myUser);
 
+  // Login
   const handleLogin = (userData) => {
-    setToken(userData.token)
-    setMyUser(userData.user)
-    localStorage.setItem('chatToken', userData.token)
-    localStorage.setItem('chatUser', userData.user)
-  }
+    setToken(userData.token);
+    setMyUser(userData.user);
 
+    localStorage.setItem("chatToken", userData.token);
+    localStorage.setItem("chatUser", userData.user);
+  };
+
+  // Logout
   const handleLogout = () => {
-    setToken(null)
-    setMyUser(null)
-    localStorage.removeItem('chatToken')
-    localStorage.removeItem('chatUser')
-  }
+    setToken(null);
+    setMyUser(null);
+
+    localStorage.removeItem("chatToken");
+    localStorage.removeItem("chatUser");
+  };
 
   return (
-    <div className="app">
-      <h2>Chat WebSocket (React)</h2>
+    <div className="container py-4">
+      <h2 className="text-center mb-4">Chat WebSocket (React)</h2>
 
       {!token ? (
         <LoginForm onLogin={handleLogin} />
@@ -56,12 +65,12 @@ function App() {
           onSendCommand={sendCommand}
           onLogout={handleLogout}
           onClearMessages={clearMessages}
-          refreshRooms={refreshRooms} // ← AGREGAR ESTA LÍNEA
+          refreshRooms={refreshRooms}
           log={log}
         />
       )}
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

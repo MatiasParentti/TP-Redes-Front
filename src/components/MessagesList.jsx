@@ -1,22 +1,29 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef } from "react";
 
+/**
+ * MessagesList
+ * Muestra la lista de mensajes + autoscroll automático
+ */
 const MessagesList = ({ messages }) => {
-  const messagesEndRef = useRef(null)
+  const bottomRef = useRef(null);
 
+  // Autoscroll cuando llegan mensajes nuevos
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
-  }, [messages])
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   return (
-    <div className="messages">
-      {messages.map(message => (
-        <div key={message.id} className="message">
-          {message.text}
+    <div className="messages-container">
+      {messages.map((msg, idx) => (
+        <div key={idx} className={`message-item ${msg.type || ""}`}>
+          {msg.user && <strong>{msg.user}: </strong>}
+          <span>{msg.text}</span>
         </div>
       ))}
-      <div ref={messagesEndRef} />
-    </div>
-  )
-}
 
-export default MessagesList
+      <div ref={bottomRef} />
+    </div>
+  );
+};
+
+export default MessagesList;

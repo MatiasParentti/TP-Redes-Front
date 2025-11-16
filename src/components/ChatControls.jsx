@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState } from "react";
 
 const ChatControls = ({
   onSendMessage,
@@ -9,47 +9,73 @@ const ChatControls = ({
   onLeaveRoom,
   onQuit,
   onClearMessages,
-  currentRoom
+  currentRoom,
 }) => {
-  const [inputMsg, setInputMsg] = useState('')
+  const [inputMsg, setInputMsg] = useState("");
 
   const handleSend = () => {
-    if (inputMsg.trim()) {
-      onSendMessage(inputMsg.trim())
-      setInputMsg('')
-    }
-  }
+    const msg = inputMsg.trim();
+    if (!msg) return;
+
+    onSendMessage(msg);
+    setInputMsg("");
+  };
 
   const handleKeyPress = (e) => {
-    if (e.key === 'Enter') {
-      handleSend()
-    }
-  }
+    if (e.key === "Enter") handleSend();
+  };
 
   return (
-    <div className="controls">
-      <input 
-        type="text"
-        value={inputMsg}
-        onChange={(e) => setInputMsg(e.target.value)}
-        onKeyPress={handleKeyPress}
-        placeholder="Escribe tu mensaje o comando..." 
-      />
-      <button onClick={handleSend}>Enviar</button>
-      
-      <div className="control-buttons">
-        <button onClick={onShowUsers} className="btn-users">👥 Usuarios</button>
-        <button onClick={onShowRooms} className="btn-rooms">🏠 Salas</button>
-        <button onClick={onShowHelp} className="btn-help">❓ Ayuda</button>
-        <button onClick={onChangeNick} className="btn-nick">✏️ Apodo</button>
-        <button onClick={onClearMessages} className="btn-clear">🧹 Limpiar</button>
+    <div className="p-3 border rounded bg-light">
+      {/* Input + enviar */}
+      <div className="input-group mb-3">
+        <input
+          type="text"
+          value={inputMsg}
+          onChange={(e) => setInputMsg(e.target.value)}
+          onKeyPress={handleKeyPress}
+          placeholder="Escribe tu mensaje o comando..."
+          className="form-control"
+        />
+        <button className="btn btn-primary" onClick={handleSend}>
+          Enviar
+        </button>
+      </div>
+
+      {/* Botones */}
+      <div className="d-flex flex-wrap gap-2">
+        <button className="btn btn-outline-secondary" onClick={onShowUsers}>
+          👥 Usuarios
+        </button>
+
+        <button className="btn btn-outline-secondary" onClick={onShowRooms}>
+          🏠 Salas
+        </button>
+
+        <button className="btn btn-outline-info" onClick={onShowHelp}>
+          ❓ Ayuda
+        </button>
+
+        <button className="btn btn-outline-warning" onClick={onChangeNick}>
+          ✏️ Apodo
+        </button>
+
+        <button className="btn btn-outline-dark" onClick={onClearMessages}>
+          🧹 Limpiar
+        </button>
+
         {currentRoom && (
-          <button onClick={onLeaveRoom} className="btn-leave">🚪 Salir Sala</button>
+          <button className="btn btn-outline-danger" onClick={onLeaveRoom}>
+            🚪 Salir Sala
+          </button>
         )}
-        <button onClick={onQuit} className="btn-quit">⏹️ Salir</button>
+
+        <button className="btn btn-danger" onClick={onQuit}>
+          ⏹️ Salir
+        </button>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ChatControls
+export default ChatControls;

@@ -5,6 +5,13 @@ import UsersModal from "./UsersModal";
 import RoomsModal from "./RoomsModal";
 import HelpModal from "./HelpModal";
 
+/**
+ * ChatInterface
+ * UI principal del chat:
+ * - Muestra mensajes
+ * - Controles inferiores
+ * - Modales (usuarios, salas, ayuda, nick)
+ */
 const ChatInterface = ({
   myUser,
   currentRoom,
@@ -17,18 +24,18 @@ const ChatInterface = ({
   onSendCommand,
   onLogout,
   onClearMessages,
-  refreshRooms, // ← FALTABA ESTA PROP
-  log,
+  refreshRooms,
 }) => {
+  // Estado de modales
   const [showUsers, setShowUsers] = useState(false);
   const [showRooms, setShowRooms] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const [showNickModal, setShowNickModal] = useState(false);
+
+  // Cambio de nick
   const [newNick, setNewNick] = useState("");
 
-  const handleSendMessage = (text) => {
-    onSendMessage(text);
-  };
+  /** --- Handlers de UI --- */
 
   const handleShowUsers = () => {
     setShowUsers(true);
@@ -41,67 +48,70 @@ const ChatInterface = ({
   };
 
   const handleChangeNick = () => {
-    if (newNick.trim()) {
-      onSendCommand(`/nick ${newNick.trim()}`);
-      setNewNick("");
-      setShowNickModal(false);
-    }
+    const nick = newNick.trim();
+    if (!nick) return;
+
+    onSendCommand(`/nick ${nick}`);
+    setNewNick("");
+    setShowNickModal(false);
   };
 
-  const handleLeaveRoom = () => {
-    onSendCommand("/leave");
-  };
+  const handleLeaveRoom = () => onSendCommand("/leave");
 
   const handleQuit = () => {
     onSendCommand("/quit");
     onLogout();
   };
 
-  const handleClearMessages = () => {
-    onClearMessages();
-  };
-
   return (
     <>
+      {/* --- Encabezado: usuario + estado conexión --- */}
       <div className="chat-header">
         <div className="user-info">
           <strong>{myUser}</strong>
           {currentRoom && <span className="room-badge">@{currentRoom}</span>}
         </div>
+
         <div className={`status ${isConnected ? "connected" : "disconnected"}`}>
           {status}
         </div>
       </div>
+
+      {/* --- Cuerpo del chat --- */}
       <div className="chat-container">
         <MessagesList messages={messages} />
 
         <ChatControls
-          onSendMessage={handleSendMessage}
+          currentRoom={currentRoom}
+          onSendMessage={onSendMessage}
           onShowUsers={handleShowUsers}
           onShowRooms={handleShowRooms}
           onShowHelp={() => setShowHelp(true)}
           onChangeNick={() => setShowNickModal(true)}
           onLeaveRoom={handleLeaveRoom}
           onQuit={handleQuit}
-          onClearMessages={handleClearMessages}
-          currentRoom={currentRoom}
+          onClearMessages={onClearMessages}
         />
       </div>
+
+      {/* --- MODALES --- */}
+
       {showUsers && (
         <UsersModal
           users={users}
           myUser={myUser}
           onClose={() => setShowUsers(false)}
-          onSendPrivateMessage={(user, message) => {
-            onSendCommand(`/msg ${user} ${message}`);
+          onSendPrivateMessage={(user, msg) => {
+            onSendCommand(`/msg ${user} ${msg}`);
             setShowUsers(false);
           }}
         />
       )}
-      
+
       {showRooms && (
         <RoomsModal
           rooms={rooms}
+          refreshRooms={refreshRooms}
           onClose={() => setShowRooms(false)}
           onJoinRoom={(room) => {
             onSendCommand(`/join ${room}`);
@@ -111,10 +121,12 @@ const ChatInterface = ({
             onSendCommand(`/join ${room}`);
             setShowRooms(false);
           }}
-          refreshRooms={refreshRooms} // ← Ahora esta prop existe
         />
       )}
+
       {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
+
+      {/* --- Cambio de Nick --- */}
       {showNickModal && (
         <div className="modal-overlay" onClick={() => setShowNickModal(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -127,6 +139,7 @@ const ChatInterface = ({
                 ×
               </button>
             </div>
+
             <div className="modal-body">
               <input
                 type="text"
@@ -137,9 +150,10 @@ const ChatInterface = ({
                 autoFocus
               />
             </div>
+
             <div className="modal-footer">
               <button onClick={() => setShowNickModal(false)}>Cancelar</button>
-              <button onClick={handleChangeNick} className="primary">
+              <button className="primary" onClick={handleChangeNick}>
                 Cambiar
               </button>
             </div>
