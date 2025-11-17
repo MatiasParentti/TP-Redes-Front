@@ -1,4 +1,10 @@
 import React, { useState } from "react";
+import CryptoJS from "crypto-js";
+
+const secretKey = "clave-secreta-256bits"; // Usá la misma clave que en el backend
+
+const encrypt = (text) => CryptoJS.AES.encrypt(text, secretKey).toString();
+const hash = (text) => CryptoJS.SHA256(text).toString(CryptoJS.enc.Hex);
 
 const ChatControls = ({
   onSendMessage,
@@ -17,7 +23,17 @@ const ChatControls = ({
     const msg = inputMsg.trim();
     if (!msg) return;
 
-    onSendMessage(msg);
+    const encryptedMsg = encrypt(msg);
+    const msgHash = hash(msg);
+
+    onSendMessage({
+      type: "message",
+      encrypted: true,
+      body: encryptedMsg,
+      plain: msg,
+      hash: msgHash,
+    });
+
     setInputMsg("");
   };
 

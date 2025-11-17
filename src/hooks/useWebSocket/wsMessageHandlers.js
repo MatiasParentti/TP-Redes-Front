@@ -1,3 +1,5 @@
+import CryptoJS from "crypto-js";
+
 export const createMessageHandlers = ({
   log,
   setUsers,
@@ -6,8 +8,31 @@ export const createMessageHandlers = ({
   setCurrentUser,
   setStatus,
   refreshRooms,
-  currentUser
+  currentUser,
 }) => {
+
+  const getPassphrase = () => {
+    try {
+      const token = localStorage.getItem("chatToken");
+      return token || "clave-secreta-256bits";
+    } catch (e) {
+      return "clave-secreta-256bits";
+    }
+  };
+
+  const tryDecrypt = (body) => {
+    if (!body || typeof body !== "string") return body;
+    // Accept both prefixed ciphertext (`ENC:<base64>`) and raw CryptoJS ciphertext
+    const cipher = body.startsWith("ENC:") ? body.slice(4) : body;
+    try {
+      const bytes = CryptoJS.AES.decrypt(cipher, getPassphrase());
+      const decrypted = bytes.toString(CryptoJS.enc.Utf8);
+      // CryptoJS returns empty string on failed decrypt; only return if non-empty
+      return decrypted && decrypted.length > 0 ? decrypted : body;
+    } catch (e) {
+      return body;
+    }
+  };
 
   //mensajes de tipo Sistema
   const handleSystemMessage = (msg) => {
@@ -92,12 +117,28 @@ export const createMessageHandlers = ({
 
  //mensajes de sala
   const handleRoomMessage = (msg) => {
-    log(`[${msg.from}@${msg.room}]: ${msg.body}`);
+    const decrypted = tryDecrypt(msg.body);
+
+    // If decryption didn't change the body and it looks encrypted, avoid showing ciphertext or hash
+    let display = decrypted;
+    if (typeof decrypted === "string" && decrypted === msg.body && msg.body && msg.body.startsWith("ENC:")) {
+      // Prefer any plaintext provided by the client (unlikely), otherwise show a placeholder
+      display = msg.plain || "[Mensaje cifrado]";
+    }
+
+    log(`[${msg.from}@${msg.room}]: ${display}`);
   };
 
   //mensajes privados
   const handlePrivateMessage = (msg) => {
-    log(`[Privado de ${msg.from}]: ${msg.body}`);
+    const decrypted = tryDecrypt(msg.body);
+
+    let display = decrypted;
+    if (typeof decrypted === "string" && decrypted === msg.body && msg.body && msg.body.startsWith("ENC:")) {
+      display = msg.plain || "[Mensaje cifrado]";
+    }
+
+    log(`[Privado de ${msg.from}]: ${display}`);
   };
 
  //mensajes de error

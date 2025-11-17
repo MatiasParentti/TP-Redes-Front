@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import CryptoJS from 'crypto-js';
+
 
 const LoginForm = ({ onLogin }) => {
   const [loginUser, setLoginUser] = useState("");
@@ -15,13 +17,23 @@ const LoginForm = ({ onLogin }) => {
 
     setIsLoading(true);
 
+    const secretKey = 'clave-secreta-256bits';
+
+const encrypt = (text) => {
+  return CryptoJS.AES.encrypt(text, secretKey).toString();
+};
+
+const encryptedUser = encrypt(loginUser);
+const encryptedPassword = encrypt(loginPassword);
+
+
     try {
       const response = await fetch("/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          user: loginUser,
-          password: loginPassword,
+          encryptedUser,
+          encryptedPassword
         }),
       });
 
