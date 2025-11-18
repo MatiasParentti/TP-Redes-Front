@@ -7,25 +7,21 @@ export const createCommandHandlers = ({
   currentUser,
   clearMessages,
 }) => {
-  const getPassphrase = () => {
-    try {
-      const token = localStorage.getItem("chatToken");
-      return token || "clave-secreta-256bits";
-    } catch (e) {
-      return "clave-secreta-256bits";
-    }
+  const getSecretKey = () => {
+    return "clave-secreta-256bits"; 
   };
 
   const encryptText = (text) => {
-    const pass = getPassphrase();
+    const secretKey = getSecretKey();
     try {
-      const cipher = CryptoJS.AES.encrypt(text, pass).toString();
+      const cipher = CryptoJS.AES.encrypt(text, secretKey).toString();
       return `ENC:${cipher}`;
     } catch (e) {
       log("[Error] Encriptación fallida");
       return text;
     }
   };
+
   const sendRaw = (obj) => {
     if (!ws.current || ws.current.readyState !== WebSocket.OPEN) {
       log("[Error] No hay conexión disponible");
@@ -35,6 +31,7 @@ export const createCommandHandlers = ({
     return true;
   };
 
+  
   //mensaje privado
   const sendPrivateMessage = (command) => {
     const parts = command.split(" ");
@@ -55,14 +52,19 @@ export const createCommandHandlers = ({
 
   //comando general
   const sendCommand = (command) => {
-    // allow passing an object { command: '/...' } or a string
+    
     if (typeof command === "string") {
       if (command.startsWith("/msg ")) return sendPrivateMessage(command);
       return sendRaw({ type: "command", command });
     }
 
-    if (command && typeof command === "object" && typeof command.command === "string") {
-      if (command.command.startsWith("/msg ")) return sendPrivateMessage(command.command);
+    if (
+      command &&
+      typeof command === "object" &&
+      typeof command.command === "string"
+    ) {
+      if (command.command.startsWith("/msg "))
+        return sendPrivateMessage(command.command);
       return sendRaw({ type: "command", command: command.command });
     }
 
@@ -72,7 +74,7 @@ export const createCommandHandlers = ({
 
   //mensaje normal
   const sendMessage = (textOrObj) => {
-    // support ChatControls sending an object: { type: 'message', encrypted: true, body }
+    
     if (textOrObj && typeof textOrObj === "object") {
       const body = textOrObj.body;
 
@@ -81,7 +83,7 @@ export const createCommandHandlers = ({
         return false;
       }
 
-      // if body starts with '/' treat as command
+      
       if (body.startsWith("/")) return sendCommand(body);
 
       if (!currentRoom) {
@@ -90,21 +92,25 @@ export const createCommandHandlers = ({
       }
 
       const bodyToSend = textOrObj.encrypted ? body : encryptText(body);
-      const msgHash = textOrObj.hash || (textOrObj.plain ? CryptoJS.SHA256(textOrObj.plain).toString(CryptoJS.enc.Hex) : null);
+      const msgHash =
+        textOrObj.hash ||
+        (textOrObj.plain
+          ? CryptoJS.SHA256(textOrObj.plain).toString(CryptoJS.enc.Hex)
+          : null);
 
-      // include messageHash when sending so backend can log the plaintext hash
+      
       const payload = { type: "message", body: bodyToSend };
       if (msgHash) payload.messageHash = msgHash;
 
       sendRaw(payload);
 
-      // show plaintext in UI when available
+     
       const uiText = textOrObj.plain || body;
       log(`[${currentUser}@${currentRoom}]: ${uiText}`);
       return true;
     }
 
-    // string case
+    
     if (typeof textOrObj === "string") {
       const text = textOrObj;
       if (text.startsWith("/")) return sendCommand(text);

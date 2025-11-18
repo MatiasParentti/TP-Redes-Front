@@ -1,9 +1,12 @@
 import React, { useState } from "react";
 import CryptoJS from "crypto-js";
 
-const secretKey = "clave-secreta-256bits"; // Usá la misma clave que en el backend
+const secretKey = "clave-secreta-256bits"; 
 
-const encrypt = (text) => CryptoJS.AES.encrypt(text, secretKey).toString();
+const encrypt = (text) => {
+  const cipher = CryptoJS.AES.encrypt(text, secretKey).toString();
+  return `ENC:${cipher}`; 
+};
 const hash = (text) => CryptoJS.SHA256(text).toString(CryptoJS.enc.Hex);
 
 const ChatControls = ({
